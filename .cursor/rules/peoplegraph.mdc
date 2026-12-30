@@ -27,7 +27,7 @@ Private, invite-only kinship graphs — relatives join a space and see how they 
 - Claim flow required after invite signup (`needsClaim`); bootstrap owner auto-claims
 - Do not commit real secrets; `.env` is local, `.env.example` has dummies
 - Prefer extending `peoplegraph/` and `frontend/src/` over the legacy HTML file
-- Phase docs: `PHASE1.md` … `PHASE7.md`; live status: `STATUS.md`
+- Architecture: `docs/ARCHITECTURE.md`; deploy/ops: `DEPLOY.md`; live status: `STATUS.md`
 
 ## After shipping a change (always run)
 

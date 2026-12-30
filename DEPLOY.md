@@ -2,7 +2,7 @@
 
 Gunicorn serves the Flask API and built SPA (`frontend/dist`). Caddy terminates HTTPS. Neo4j is not exposed publicly.
 
-`GET /health` should report `"phase": 6`, `"frontend": "spa"`, `"neo4j_connected": true`, `"secrets_configured": true`.
+`GET /health` should report `"frontend": "spa"`, `"neo4j_connected": true`, `"secrets_configured": true`.
 
 ## Docker Compose (VPS / Linux, or Neo4j reachable from containers)
 
@@ -70,8 +70,35 @@ Open http://localhost:8025 after sending an invite with an email address.
 
 - **Neo4j Desktop / Aura:** the script dumps spaces, users, memberships, people, relationships, claims, and invites by UUID. Backup folders include password hashes — keep them private. `backups/` is gitignored.
 - **Local photos:** copied into the backup when S3 is not configured. Docker Compose mounts `photo_data` at `/app/uploads/photos` so photos survive `docker compose down`. **`docker compose down -v` deletes that volume.**
-- **S3/R2:** set `S3_*` (see PHASE4.md). Objects stay in the bucket across deploys; the backup manifest records `storage: s3`.
+- **S3/R2:** set `S3_*` (see [Photo storage on S3 / R2](#photo-storage-on-s3--r2)). Objects stay in the bucket across deploys; the backup manifest records `storage: s3`.
 - Cron example: `0 3 * * * cd /path/to/PeopleGraph && .venv/bin/python scripts/backup.py`
+
+## Photo storage on S3 / R2
+
+Photos stay in `uploads/photos/` unless **every** `S3_*` value is set. For Cloudflare R2 (free tier):
+
+1. Create a bucket and an API token with Object Read & Write.
+2. Turn on a public bucket URL or a custom domain.
+3. Set the values in `.env`, then restart the API. `GET /health` should show `storage: s3`.
+
+```env
+S3_ENDPOINT_URL=https://<ACCOUNT_ID>.r2.cloudflarestorage.com
+S3_ACCESS_KEY_ID=...
+S3_SECRET_ACCESS_KEY=...
+S3_BUCKET=peoplegraph-photos
+S3_REGION=auto
+S3_PUBLIC_BASE_URL=https://pub-xxxxx.r2.dev
+S3_PUBLIC_ACL=false
+```
+
+## Migrating legacy Person nodes
+
+Old `Person` nodes from before spaces existed, with no `spaceId` or UUID, can be attached to a space:
+
+```bash
+.venv/bin/python migrate_legacy_persons.py --space-id <SPACE_UUID> --dry-run
+.venv/bin/python migrate_legacy_persons.py --space-id <SPACE_UUID>
+```
 
 ## Secrets
 
