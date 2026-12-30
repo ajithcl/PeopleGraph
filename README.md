@@ -70,10 +70,9 @@ Unit tests do not need Neo4j. API tests create a throwaway `SCRUM26-test-*` spac
 
 | Doc | What it covers |
 |-----|----------------|
-| [DEPLOY.md](DEPLOY.md) | Docker, Caddy HTTPS, SMTP, backups |
-| [PHASE1.md](PHASE1.md)–[PHASE6.md](PHASE6.md) | Shipped phases |
-| [PHASE7.md](PHASE7.md) | Pilot UX backlog |
-| [STATUS.md](STATUS.md) | Current Jira focus |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Modules, Neo4j data model, tenancy, auth/invite/claim flow, API map, frontend |
+| [DEPLOY.md](DEPLOY.md) | Docker, Caddy HTTPS, SMTP, S3/R2 photos, backups, legacy migration |
+| [STATUS.md](STATUS.md) | Current focus and Jira tracking |
 | [legacy/](legacy/) | Archived Babel-in-browser HTML (`/legacy` is retired) |
 
 ## License

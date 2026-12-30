@@ -1,11 +1,11 @@
 # PeopleGraph — STATUS
 
-Last updated: 2026-09-08
+Last updated: 2026-12-30
 
 ## Current focus
 
 - **Next (product):** live family use — real SMTP and public HTTPS/DNS.
-- **Just shipped:** Visual restraint pass — calm page canvas, simpler header, one indigo accent, quieter family copy.
+- **Just shipped:** Docs consolidation — `docs/ARCHITECTURE.md` (data model, tenancy, auth/claim flow, API map, frontend) and `CLAUDE.md`; stale `PHASE*.md` / `README-PYTHON*` removed (history in git).
 
 ## Jira
 
@@ -118,11 +118,12 @@ project = SCRUM AND labels = peoplegraph AND issuetype = Story AND statusCategor
 
 ## What’s done (product)
 
+- Docs: single architecture reference in `docs/ARCHITECTURE.md`; R2 photo setup and legacy migration merged into `DEPLOY.md`; `CLAUDE.md` for Claude Code
 - Visual restraint: slate canvas, compact header (**Add** / **Invite** / **Link** + **More**), no gender-pink/blue chrome or dashboard stat tiles
 - Relationship tags: space catalog of kinship types (built-in + custom); Add Link and path phrases use the catalog (**More → Relationship tags**)
 - Account settings: `PATCH /api/auth/me` — signed-in users change name, email, and password (current password required)
 - Person contact fields: phone, email, Facebook, Instagram, LinkedIn, notes (social links open the public profile URL)
-- Phases **1–6** shipped (see `PHASE1.md`–`PHASE6.md`); Phase 7 UX in `PHASE7.md` and this STATUS
+- Phases **1–7** shipped: auth/invites/spaces, SPA, path explanations, photo storage + email, claim onboarding, pilot UX backlog (history in git; design in `docs/ARCHITECTURE.md`)
 - [SCRUM-21](https://ajith.atlassian.net/browse/SCRUM-21)–[SCRUM-24](https://ajith.atlassian.net/browse/SCRUM-24), [SCRUM-26](https://ajith.atlassian.net/browse/SCRUM-26)–[SCRUM-35](https://ajith.atlassian.net/browse/SCRUM-35): claim confirm + family copy, magic-link register, multi-generation tree, path highlight/typeahead/How am I related, mobile layout, pytest, README, archived HTML, activity feed, invite/claim notification hooks
 - [SCRUM-12](https://ajith.atlassian.net/browse/SCRUM-12): legacy Person nodes assigned to space `Test Family` (`b11fde03-0e07-4249-b1ed-62939ab52a4c`)
 - [SCRUM-15](https://ajith.atlassian.net/browse/SCRUM-15): rotated local signing keys; `.env` untracked; production boot refuses dummy `SECRET_KEY` / `JWT_SECRET`
@@ -132,22 +133,7 @@ project = SCRUM AND labels = peoplegraph AND issuetype = Story AND statusCategor
 
 ## How to run
 
-```bash
-# Local API (no proxy)
-.venv/bin/python app.py          # http://localhost:8010
-
-# Production-style (gunicorn + HTTPS)
-docker compose up --build -d     # https://localhost  (see DEPLOY.md)
-
-# Frontend hot reload (optional)
-cd frontend && npm run dev       # http://localhost:5173
-
-# Tests
-.venv/bin/pytest
-```
-
-- Health: `GET /health` → `phase: 7`, `frontend: spa` when `frontend/dist` exists (Compose builds the SPA into the image)
-- Test account from earlier smoke tests (if still present): `owner@peoplegraph.local` / `password123`
+See [README.md](README.md) (local, SPA dev, Docker, tests). Test account from earlier smoke tests (if still present): `owner@peoplegraph.local` / `password123`.
 
 ## Env / secrets
 
@@ -158,12 +144,12 @@ cd frontend && npm run dev       # http://localhost:5173
 
 ## Resume prompt (paste in a new Agent chat)
 
-> Read `STATUS.md`, `PHASE7.md`, `DEPLOY.md`, and `.cursor/rules/peoplegraph.mdc`. Phase 7 stories 21–35 are implemented. Visual restraint pass, account settings, person contact fields, and Relationship tags (**More** menu) are shipped. Next is live family use (real SMTP + public HTTPS) unless new pilot tickets appear.
+> Read `STATUS.md`, `docs/ARCHITECTURE.md`, `DEPLOY.md`, and `.cursor/rules/peoplegraph.mdc`. Phase 7 stories 21–35 are implemented. Visual restraint pass, account settings, person contact fields, and Relationship tags (**More** menu) are shipped. Next is live family use (real SMTP + public HTTPS) unless new pilot tickets appear.
 
 ## Family pilot notes (SCRUM-13)
 
 - Owner `owner@peoplegraph.local` now claims the **real** migrated “Ajith kumar CL” (bootstrap duplicate + leftover Tester node deleted).
 - Path finder only walks `:Person` nodes in the same space (no User/Space shortcuts). Legacy `SIBLING` / `SPOUSE` / `FRIEND` types get the same explanations as `*_OF`.
 - Dress rehearsal: 3 invited accounts registered, 2 claimed existing people (Anuja CL, Ishaani Ajith), 1 claimed new + `FRIEND_OF` link; path explanations validated (1-hop sibling/parent/friend, 2-hop aunt, 3-hop Ammukutty → Ishaani). Claims on real people were released; rehearsal users deleted.
-- UX friction from that rehearsal is the Phase 7 backlog ([PHASE7.md](PHASE7.md) / [SCRUM-14](https://ajith.atlassian.net/browse/SCRUM-14)).
+- UX friction from that rehearsal became the Phase 7 backlog ([SCRUM-14](https://ajith.atlassian.net/browse/SCRUM-14)); all of its stories are Done.
 - SMTP is optional: empty/dummy `.env` → console log; Mailpit or Gmail in `DEPLOY.md`. Share from **Invite** (copy / Share / WhatsApp). Local HTTPS is [SCRUM-16](https://ajith.atlassian.net/browse/SCRUM-16).

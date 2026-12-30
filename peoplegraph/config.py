@@ -98,7 +98,7 @@ class Config:
         if o.strip()
     ]
 
-    # Built Vite SPA (frontend/dist). Falls back to legacy HTML when missing.
+    # Built Vite SPA (frontend/dist). When missing, / returns 503 asking for `npm run build`.
     FRONTEND_DIST = Path(os.getenv('FRONTEND_DIST', BASE_DIR / 'frontend' / 'dist'))
 
     UPLOAD_FOLDER = os.path.join(BASE_DIR, 'uploads', 'photos')
